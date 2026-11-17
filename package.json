@@ -10,12 +10,14 @@
     "typecheck": "tsc",
     "lint": "eslint .",
     "test:lint-rules": "node --test \"tools/eslint/*.test.js\"",
-    "check": "npm run typecheck && npm run lint && npm run test && npm run test:lint-rules && npm run build"
+    "check": "npm run typecheck && npm run lint && npm run test && npm run test:lint-rules && npm run build",
+    "record": "node publish/record-showreel.ts"
   },
   "devDependencies": {
     "@tweakpane/core": "^2.0.5",
     "@types/node": "^26.6.6",
     "eslint": "^10.15.0",
+    "playwright": "^1.65.1",
     "tweakpane": "^4.0.5",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.73.0",
