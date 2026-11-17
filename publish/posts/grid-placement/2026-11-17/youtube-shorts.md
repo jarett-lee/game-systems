@@ -16,7 +16,3 @@ Play with it: https://jarett-lee.github.io/game-systems/grid-placement/
 Code: https://github.com/jarett-lee/game-systems/tree/main/systems/grid-placement
 
 #gamedev #indiedev #shorts
-
-## Tags
-
-game dev, inventory system, grid inventory, game mechanics, typescript, indie dev
