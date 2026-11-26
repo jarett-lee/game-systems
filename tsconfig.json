@@ -15,5 +15,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["systems", "site", "vite.config.ts", "vitest.config.ts"]
+  "include": ["systems", "site", "publish", "vite.config.ts", "vitest.config.ts"]
 }

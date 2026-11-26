@@ -1,12 +1,12 @@
-# game-systems
+# Game Systems
 
-Reusable game systems. Not full games.
+Making games is hard. So, instead of trying to build my dream game and burning out, I'm building a bunch of small, polished game systems.
 
-Each system comes with code and tests, an interactive Demo you can play with in the browser, and short Posts that explain how and why it works. This is a portfolio and a way of learning in public, so the writing explains the thinking behind each system rather than documenting an API.
+For each game system, I also plan on making an interactive Demo and short Posts about the system. It's a way to learn in public, build a reusable toolbox, and put together a portfolio all at once.
 
-## What's a system?
+## What is a game system?
 
-A **Game System** is a larger framework of several mechanics and game objects that feed into each other. A combat system (damage calculation, armor rules, weapon durability, stagger states), or an item shop with an upgrade path.
+A **Game System** is a standalone, reusable building block of a game — bigger than a single mechanic, smaller than a full game. For example, an inventory, a dialogue engine, or a deck-building loop.
 
 The rest of the project's words are defined in [GLOSSARY.md](GLOSSARY.md).
 
@@ -14,7 +14,7 @@ The rest of the project's words are defined in [GLOSSARY.md](GLOSSARY.md).
 
 | Output | Where it goes |
 |---|---|
-| Code | This repo on GitHub. Copy what you need; there's no package to install. |
+| Code | This repo on GitHub. |
 | Demos | A static site on GitHub Pages, one interactive Demo per system, with settings you can tweak. |
 | Posts | X, Bluesky, YouTube Shorts, Instagram, dev.to, and a blog post on [jarett-lee.com](https://www.jarett-lee.com). |
 | Publishing system | `publish/`, the tooling that makes and publishes the Posts for me. |
@@ -32,9 +32,12 @@ docs/adr/  decisions and why they were made
 ## How it's built
 
 - **TypeScript** everywhere ([ADR 0003](docs/adr/0003-typescript-over-rust-wasm.md)).
-- **Systems are logic only**: game state and rules over plain data, no rendering or input ([ADR 0002](docs/adr/0002-systems-are-logic-only.md)). That keeps them testable, portable to any engine, and easy to port to another language later.
-- **No comments in code.** Names, types, and tests carry the meaning. If code needs a comment to be understood, rename it, extract it, encode it in a type, or cover it with a test. `npm run lint` enforces this with a local ESLint rule ([tools/eslint/no-comments.js](tools/eslint/no-comments.js)) that rejects every comment, including `eslint-disable` and `@ts-expect-error`, and inline ESLint config is turned off so it can't be bypassed. The writing about how and why a system works goes in its README and Posts instead.
+- **Systems in this project are logic only**: game state and rules over plain data, no rendering or input ([ADR 0002](docs/adr/0002-systems-are-logic-only.md)). That keeps them testable, portable to any engine, and easy to port to another language later.
 - **The site** uses Vite, a canvas for visuals, and Tweakpane for each Demo's controls. It redeploys on every push to `main`.
+
+## Conventions
+
+- **No comments in code.** Names, types, and tests carry the meaning. If code needs a comment to be understood, rename it, extract it, encode it in a type, or cover it with a test. `npm run lint` enforces this with a local ESLint rule ([tools/eslint/no-comments.js](tools/eslint/no-comments.js)) that rejects every comment, including `eslint-disable` and `@ts-expect-error`, and inline ESLint config is turned off so it can't be bypassed. The writing about how and why a system works goes in its README and Posts instead.
 
 ## Run it
 
@@ -65,10 +68,6 @@ Publishing is a Claude Code skill that runs small, rerunnable scripts in `publis
 
 - The text of every published Post is committed under `publish/posts/<system>/<date>/`. Video files stay out of git.
 - Platform keys live in a local `.env` that is never committed. Publishing only runs on my machine.
-
-## Status
-
-One system is built: [Grid Placement](systems/grid-placement/README.md). The publishing system that makes its Posts is next.
 
 ## License
 
