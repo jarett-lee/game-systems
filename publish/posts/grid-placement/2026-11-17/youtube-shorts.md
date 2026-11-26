@@ -1,6 +1,7 @@
 # Grid Placement on YouTube Shorts
 
 - **Video:** `publish/out/grid-placement/showreel-vertical.mp4` (made with `npm run record`)
+- **Published:** https://www.youtube.com/shorts/W5djjLanYPo
 - **Visibility:** public
 - **Category:** Gaming
 
